@@ -1,0 +1,93 @@
+### General ###
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+HELP.md
+/src/main/**/*.properties
+
+### Compilación y construcción ###
+target/
+build/
+*.class
+
+### Archivos de configuración del sistema ###
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+.settings/
+*.classpath
+*.project
+.sts4-cache
+.springBeans
+
+### Archivos de dependencias ###
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+**/dependency-reduced-pom.xml
+
+### Archivos de Maven ###
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+### Archivos de Gradle ###
+.gradle/
+build.gradle.kts
+.gradle/cache/
+.gradle/configuration-cache/
+.gradle/fileHashes/
+.gradle/vcs-1/
+!gradle/wrapper/gradle-wrapper.properties
+
+### Logs ###
+logs/
+*.log
+*.log.*
+
+### Entornos específicos ###
+.env
+.env.*
+
+### Sistema operativo ###
+.DS_Store
+Thumbs.db
+
+### IDEs ###
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse/STS
+.classpath
+.project
+.settings/
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+### Archivos temporales ###
+*.tmp
+*.bak
+*.swp
+
+### Otros ###
+# Ignorar directorios y archivos generados automáticamente.
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
