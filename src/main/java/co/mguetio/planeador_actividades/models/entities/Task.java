@@ -2,12 +2,19 @@ package co.mguetio.planeador_actividades.models.entities;
 
 import java.util.Date;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,14 +27,27 @@ public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "titulo")
+
+    @Column(name = "titulo")  
     private String title;
+
     @Column(name = "description")
     private String description;
-    @Column(name = "fecha_creacion")
+
+    @Temporal(TemporalType.TIMESTAMP)  // Para almacenar fecha y hora
+    @Column(name = "fecha_creacion", updatable = false)  // No se puede actualizar
     private Date date;
+
     @Column(name = "estado")
     private boolean status;
 
-    private Long userId;
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    @JsonBackReference
+    private User user;
+
+    @PrePersist
+    protected void onCreate() {
+        this.date = new Date();  // Asigna la fecha actual automáticamente
+    }
 }

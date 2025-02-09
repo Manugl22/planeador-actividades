@@ -11,9 +11,9 @@ public interface TaskService {
 
     Optional<Task> findById(Long id);
 
-    Task save(Task task, Long UserId);
+    Task save(Task task);
+
+    Task update(Long id, Task task);
 
     void delete(Long id);
-
-    Task updateStatus(Long taskId, boolean status);
 }

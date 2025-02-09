@@ -27,41 +27,34 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @GetMapping("")
-    public  ResponseEntity<List<User>> list() {
-        return ResponseEntity.ok().body(userService.findAll());
-    }
-    
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getUser(@PathVariable Long id){
-        Optional<User> userOptional = userService.findById(id);
-        if(userOptional.isPresent()){
-            return ResponseEntity.ok(userOptional.get());
-        }
-        return ResponseEntity.notFound().build();
+    @GetMapping
+    public ResponseEntity<List<User>> list() {
+        return ResponseEntity.ok(userService.findAll());
     }
 
-    @PostMapping()
-    public ResponseEntity<User> creatUser(@RequestBody User User) {  
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.save(User));
+    @GetMapping("/{id}")
+    public ResponseEntity<User> getUser(@PathVariable Long id) {
+        return userService.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
-    
+
+    @PostMapping
+    public ResponseEntity<User> createUser(@RequestBody User user) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(user));
+    }
+
     @PutMapping("/{id}")
-    public ResponseEntity<User> update(@PathVariable Long id, @RequestBody User user){
-        Optional<User> userBd = userService.findById(id);
-        if (userBd.isPresent()) {
-            user.setId(id);
-            return ResponseEntity.status(HttpStatus.CREATED).body(userService.save(user));
-        }
-        return ResponseEntity.notFound().build();
+    public ResponseEntity<User> update(@PathVariable Long id, @RequestBody User user) {
+        return userService.updateUser(id, user)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> delete(@PathVariable Long id){
-        Optional<User>userOptional = userService.findById(id);
-        if (userOptional.isPresent()) {
-            userService.delete(id);
-            return ResponseEntity.ok(userOptional.get());
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        if (userService.delete(id)) {
+            return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();
     }

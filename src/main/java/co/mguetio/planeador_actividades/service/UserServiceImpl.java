@@ -1,5 +1,6 @@
 package co.mguetio.planeador_actividades.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,7 +13,7 @@ import co.mguetio.planeador_actividades.repository.UserRepository;
 
 @Service
 public class UserServiceImpl implements UserService{
-    @Autowired
+ @Autowired
     private UserRepository userRepository;
 
     @Transactional(readOnly = true)
@@ -29,17 +30,40 @@ public class UserServiceImpl implements UserService{
 
     @Transactional
     @Override
-    public User save(User user) {
-       return userRepository.save(user);
+    public User createUser(User user) {
+        if (user.getTasks() == null) {
+            user.setTasks(new ArrayList<>()); // Evitar NullPointerException
+        }
+        user.getTasks().forEach(task -> task.setUser(user)); // Asignar usuario a tareas
+        return userRepository.save(user);
     }
 
     @Transactional
     @Override
-    public void delete(Long id) {
-       Optional <User> userOptional = userRepository.findById(id);
-       userOptional.ifPresent(userDb ->{
-            userRepository.delete(userDb);
+    public Optional<User> updateUser(Long id, User user) {
+        return userRepository.findById(id).map(existingUser -> {
+            existingUser.setName(user.getName());
+            existingUser.setLastname(user.getLastname());
+
+            if (user.getTasks() != null) {
+                existingUser.getTasks().clear(); // Evitar duplicados
+                user.getTasks().forEach(task -> {
+                    task.setUser(existingUser);
+                    existingUser.getTasks().add(task);
+                });
+            }
+
+            return userRepository.save(existingUser);
         });
     }
 
+    @Transactional
+    @Override
+    public boolean delete(Long id) {
+        if (userRepository.existsById(id)) {
+            userRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
 }
