@@ -12,6 +12,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,13 +29,16 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  Long id;
 
+    @NotBlank //Validar que el campo no sea vacío (String) @NotEmpty, ademas de @NotBlank que valida que no sea un espacio en blanco y oara los demoas tipos @NotNull
+    @Size(min = 3, max = 20) // Tambien se puede agregar un numero minimo y maximo de caracteres del string
     @Column(name = "nombre")
     private String name;
 
+    @NotBlank
     @Column(name = "apellido")
     private String lastname;
 
-    @OneToMany(mappedBy = "user" , cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user" , cascade = CascadeType.ALL, orphanRemoval = true) 
     @JsonManagedReference
     private List <Task> tasks;
 

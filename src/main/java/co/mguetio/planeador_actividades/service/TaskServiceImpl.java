@@ -4,11 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import co.mguetio.planeador_actividades.models.entities.Task;
 import co.mguetio.planeador_actividades.repository.TaskRepository;
 
+@Service
 public class TaskServiceImpl implements TaskService{
     @Autowired
     private TaskRepository taskRepository;
